@@ -21,6 +21,13 @@ CTPriorityQueue >> add: anElement [
     ^ anElement
 ]
 
+{ #category : 'add/remove' }
+CTPriorityQueue >> addAll: aCollection [
+    "Add all elements of the given collection to the priority queue."
+    aCollection do: [ :each | self add: each ].
+    ^ self
+]
+
 { #category : 'private' }
 CTPriorityQueue >> bubbleUp: initialIndex [
     | currentIndex parentIndex |
@@ -40,6 +47,18 @@ CTPriorityQueue >> bubbleUp: initialIndex [
 { #category : 'accessing' }
 CTPriorityQueue >> elements [
     ^ elements
+]
+
+{ #category : 'accessing' }
+CTPriorityQueue >> first [
+    self isEmpty ifTrue: [ self error: 'Priority queue is empty' ].
+    ^ elements first
+]
+
+{ #category : 'accessing' }
+CTPriorityQueue >> includes: anObject [
+    "Delegate the search to the underlying collection."
+    ^ elements includes: anObject
 ]
 
 { #category : 'initialization' }
@@ -64,6 +83,12 @@ CTPriorityQueue >> isEmpty [
 { #category : 'accessing' }
 CTPriorityQueue >> isNotEmpty [
     ^ self isEmpty not
+]
+
+{ #category : 'add/remove' }
+CTPriorityQueue >> removeAll [
+    "Remove all elements from the priority queue."
+    elements removeAll
 ]
 
 { #category : 'add/remove' }
