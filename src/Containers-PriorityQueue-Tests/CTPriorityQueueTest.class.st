@@ -47,6 +47,39 @@ CTPriorityQueueTest >> testAddSingleElement [
 ]
 
 { #category : 'tests' }
+CTPriorityQueueTest >> testCopyCreatesNewObject [
+    | copy |
+    queue add: 5; add: 10.
+    copy := queue copy.
+    
+    self deny: queue identicalTo: copy.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testCopyHasSameContents [
+    | copy |
+    queue add: 5; add: 10.
+    copy := queue copy.
+    
+    self assert: copy size equals: queue size.
+    self assert: copy first equals: queue first.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testCopyIsIndependent [
+    | copy |
+    queue add: 10; add: 20.
+    copy := queue copy.
+    
+    queue removeFirst.
+    queue add: 99.
+    
+    self assert: copy size equals: 2.
+    self assert: copy first equals: 10.
+    self deny: copy first equals: queue first.
+]
+
+{ #category : 'tests' }
 CTPriorityQueueTest >> testCreationWithCapacity [
     | pq |
     pq := CTPriorityQueue new: 20.
@@ -170,6 +203,57 @@ CTPriorityQueueTest >> testMinHeapOrdering [
     self assert: queue removeFirst equals: 5.
     self assert: queue removeFirst equals: 10.
     self assert: queue removeFirst equals: 15.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testQueueEquality [
+    | q2 |
+    q2 := CTPriorityQueue new.
+    
+    queue add: 10; add: 20; add: 5.
+    q2 add: 10; add: 20; add: 5.
+    
+    self assert: queue equals: q2.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testQueueEqualityDisregardsInsertionOrderTopology [
+    "Proves that two queues with the same elements but different internal 
+    binary tree structures are still considered equals"
+    | q2 |
+    q2 := CTPriorityQueue new.
+    
+    "Insert in a standard order"
+    queue add: 5; add: 10; add: 15.
+    
+    "Insert in a completely reverse order"
+    q2 add: 15; add: 10; add: 5.
+    
+    "Even though their internal arrays look different, they are logically identical queues"
+    self assert: queue equals: q2.
+    self assert: queue hash equals: q2 hash.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testQueueHash [
+    | q2 |
+    q2 := CTPriorityQueue new.
+    
+    queue add: 10; add: 20; add: 5.
+    q2 add: 10; add: 20; add: 5.
+    
+    self assert: queue hash equals: q2 hash.
+]
+
+{ #category : 'tests' }
+CTPriorityQueueTest >> testQueueInequality [
+    | q2 |
+    q2 := CTPriorityQueue new.
+    
+    queue add: 10; add: 20.
+    q2 add: 10; add: 99.
+    
+    self deny: queue equals: q2.
 ]
 
 { #category : 'tests' }
