@@ -14,6 +14,29 @@ CTPriorityQueue class >> new: anInteger [
     ^ self basicNew initialize: anInteger
 ]
 
+{ #category : 'add/remove' }
+CTPriorityQueue >> add: anElement [
+    elements addLast: anElement.
+    self bubbleUp: elements size.
+    ^ anElement
+]
+
+{ #category : 'private' }
+CTPriorityQueue >> bubbleUp: initialIndex [
+    | currentIndex parentIndex |
+    currentIndex := initialIndex.
+    
+    [ currentIndex > 1 ] whileTrue: [
+        parentIndex := currentIndex // 2.
+        (sortBlock value: (elements at: currentIndex) value: (elements at: parentIndex))
+            ifTrue: [
+                elements swap: currentIndex with: parentIndex.
+                currentIndex := parentIndex
+            ]
+            ifFalse: [ ^ self ]
+    ]
+]
+
 { #category : 'accessing' }
 CTPriorityQueue >> elements [
     ^ elements
@@ -41,6 +64,49 @@ CTPriorityQueue >> isEmpty [
 { #category : 'accessing' }
 CTPriorityQueue >> isNotEmpty [
     ^ self isEmpty not
+]
+
+{ #category : 'add/remove' }
+CTPriorityQueue >> removeFirst [
+    | firstElement |
+    self isEmpty ifTrue: [ self error: 'Priority queue is empty' ].
+    
+    firstElement := elements first.
+    elements size = 1 ifTrue: [ 
+        elements removeLast.
+        ^ firstElement 
+    ].
+    
+    elements at: 1 put: elements removeLast.
+    self sinkDown: 1.
+    
+    ^ firstElement
+]
+
+{ #category : 'private' }
+CTPriorityQueue >> sinkDown: initialIndex [
+    | currentIndex left right target queueSize |
+    currentIndex := initialIndex.
+    queueSize := elements size.
+    
+    [ true ] whileTrue: [
+        left := currentIndex * 2.
+        right := left + 1.
+        target := currentIndex.
+        
+        (left <= queueSize and: [ sortBlock value: (elements at: left) value: (elements at: target) ])
+            ifTrue: [ target := left ].
+            
+        (right <= queueSize and: [ sortBlock value: (elements at: right) value: (elements at: target) ])
+            ifTrue: [ target := right ].
+            
+        target = currentIndex 
+            ifTrue: [ ^ self ]
+            ifFalse: [
+                elements swap: currentIndex with: target.
+                currentIndex := target
+            ]
+    ]
 ]
 
 { #category : 'accessing' }
