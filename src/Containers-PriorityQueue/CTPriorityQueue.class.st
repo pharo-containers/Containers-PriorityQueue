@@ -14,6 +14,17 @@ CTPriorityQueue class >> new: anInteger [
     ^ self basicNew initialize: anInteger
 ]
 
+{ #category : 'comparing' }
+CTPriorityQueue >> = anObject [
+    "Two priority queues are equal if they contain the exact same elements, regardless of internal heap layout"
+    
+    self class = anObject class ifFalse: [ ^ false ].
+    self size = anObject size ifFalse: [ ^ false ].
+    
+    ^ self elements asArray sorted = anObject elements asArray sorted
+
+]
+
 { #category : 'add/remove' }
 CTPriorityQueue >> add: anElement [
     elements addLast: anElement.
@@ -55,6 +66,17 @@ CTPriorityQueue >> first [
     ^ elements first
 ]
 
+{ #category : 'comparing' }
+CTPriorityQueue >> hash [
+    "The hash must be consistent with the equality check. If two objects are equal, their hashes must be identical."
+    
+    | hashValue |
+    hashValue := self class hash.
+    self elements asArray sorted do: [ :each | 
+        hashValue := hashValue bitXor: each hash ].
+    ^ hashValue
+]
+
 { #category : 'accessing' }
 CTPriorityQueue >> includes: anObject [
     "Delegate the search to the underlying collection."
@@ -83,6 +105,12 @@ CTPriorityQueue >> isEmpty [
 { #category : 'accessing' }
 CTPriorityQueue >> isNotEmpty [
     ^ self isEmpty not
+]
+
+{ #category : 'copying' }
+CTPriorityQueue >> postCopy [
+    super postCopy.
+    elements := elements copy.
 ]
 
 { #category : 'add/remove' }
