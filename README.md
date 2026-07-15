@@ -67,6 +67,20 @@ queue removeFirst. "=> 10"
 queue size.        "=> 2"
 ```
 
+### Custom Sorting (Min-Heap vs Max-Heap)
+`CTPriorityQueue` acts as a Min-Heap by default. You can easily inject a custom comparator using `#sortBlock:` to transform it into a Max-Heap or to sort complex objects. 
+
+**Important Note:** 
+To prevent hidden $O(N)$ operations and preserve the strict $O(\log N)$ structural invariant, the `sortBlock:` must be configured **before** inserting any elements. Attempting to mutate the sorting rule on a non-empty queue will throw an explicit error.
+
+```smalltalk
+pq := CTPriorityQueue new.
+"Configure the rule before insertion"
+pq sortBlock: [ :a :b | a > b ]. 
+
+pq add: 10; add: 50.
+```
+
 ### Custom Object Scheduling (Event Loop / Robotics)
 You can easily schedule complex objects or Associations by defining how the queue should sort them.
 
@@ -94,8 +108,8 @@ We benchmarked `CTPriorityQueue` against the custom-built internal heap currentl
 
 | Implementation | Execution Time | GC Penalty | Status |
 | :--- | :--- | :--- | :--- |
-| **`Custom Heap`** | 132.2 ms | 0.0 ms | Baseline |
-| **`CTPriorityQueue`** | **119.2 ms** | **0.0 ms** | **~9.8% Faster** |
+| **`Custom Heap`** | 133.337 ms | 0.0 ms | Baseline |
+| **`CTPriorityQueue`** | **124.233 ms** | **0.0 ms** | **~5.8% Faster** |
 
 **Conclusion:** While both implementations are strictly $O(\log N)$, `CTPriorityQueue` edges out the legacy script by a few milliseconds while replacing a one-off algorithm with a standard memory safe Pharo API.
 
