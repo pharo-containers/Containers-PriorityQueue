@@ -36,4 +36,5 @@ CTVMProfilerRunner >> run [
     stream setToEnd.
     stream nextPutAll: jsonString; cr.
     stream close.
+    ^ result 
 ]

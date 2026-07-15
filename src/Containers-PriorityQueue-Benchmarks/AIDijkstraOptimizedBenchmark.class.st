@@ -7,6 +7,6 @@ Class {
 
 { #category : 'running' }
 AIDijkstraOptimizedBenchmark >> setUp [
-    dijkstra := AIDijkstra new.
+    dijkstra := AIDijkstraOptimized new.
     super setUp.
 ]

@@ -9,6 +9,7 @@ Class {
 AIDijkstraOptimized >> run [
     | pq |
     pq := CTPriorityQueue new.
+    pq sortBlock: [ :nodeA :nodeB | nodeA priority <= nodeB priority ].
     
     start priority: 0.
     pq add: start.

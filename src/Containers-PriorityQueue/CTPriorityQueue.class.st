@@ -169,5 +169,8 @@ CTPriorityQueue >> size [
 
 { #category : 'accessing' }
 CTPriorityQueue >> sortBlock: aBlock [
+    self isNotEmpty ifTrue: [ 
+        self error: 'Cannot change sortBlock after elements have been added. The queue must be empty.' ].
+        
     sortBlock := aBlock
 ]

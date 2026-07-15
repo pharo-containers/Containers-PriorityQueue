@@ -93,6 +93,26 @@ CTPriorityQueueTest >> testCreationWithInvalidCapacity [
 ]
 
 { #category : 'tests' }
+CTPriorityQueueTest >> testCustomSortBlockMaxHeap [
+    | maxHeap |
+    maxHeap := CTPriorityQueue new.
+    
+    "Max-Heap"
+    maxHeap sortBlock: [ :a :b | a > b ].
+    
+    maxHeap add: 10.
+    maxHeap add: 50.
+    maxHeap add: 20.
+    maxHeap add: 40.
+    
+    self assert: maxHeap removeFirst equals: 50.
+    self assert: maxHeap removeFirst equals: 40.
+    self assert: maxHeap removeFirst equals: 20.
+    self assert: maxHeap removeFirst equals: 10.
+    self assert: maxHeap isEmpty.
+]
+
+{ #category : 'tests' }
 CTPriorityQueueTest >> testDefaultCreation [
     self assert: queue size equals: 0.
     self assert: queue isEmpty.
