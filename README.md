@@ -1,9 +1,10 @@
 # Containers-PriorityQueue
 
-A high-performance **Priority Queue** (Min-Heap) for Pharo. Engineered to provide $O(\log N)$ insertions and extractions while minimizing allocations during normal operations.
+[![CI](https://github.com/pharo-containers/Containers-PriorityQueue/actions/workflows/CI.yml/badge.svg)](https://github.com/pharo-containers/Containers-PriorityQueue/actions/workflows/CI.yml)
+![Pharo](https://img.shields.io/badge/Pharo-13%20%7C%2014%20%7C%2015-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-![Pharo 14+](https://img.shields.io/badge/Pharo-14%2B-blue.svg)
-![License MIT](https://img.shields.io/badge/license-MIT-green.svg)
+A high-performance **Priority Queue** (Min-Heap) for Pharo. Engineered to provide $O(\log N)$ insertions and extractions while minimizing allocations during normal operations.
 
 ## What is a Priority Queue?
 
@@ -20,7 +21,7 @@ To install `Containers-PriorityQueue`, open the Playground (`Ctrl + O + W`) in y
 ```smalltalk
 Metacello new
   baseline: 'ContainersPriorityQueue'
-  repository: 'github://pharo-containers/Containers-PriorityQueue/src';
+  repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.0/';
   load.
 ```
 
@@ -31,7 +32,7 @@ Add the following snippet to your own Metacello baseline or configuration:
 ```smalltalk
 spec
   baseline: 'ContainersPriorityQueue'
-  with: [ spec repository: 'github://pharo-containers/Containers-PriorityQueue/src' ].
+  with: [ spec repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.0/' ].
 ```
 
 ---
@@ -133,7 +134,6 @@ These benchmarks simulate heavy, interleaved operations where the tree dynamical
 | **Robotics OS Scheduler** | 500k interrupts | 3.20 s | 94 ms (2.9%) |
 
 **Conclusion:** Even under a massive barrage of dynamic, randomized insertions and extractions (simulating unpredictable LIDAR interrupts and hardware emergency brakes), the engine executes millions of tree swaps in ~3 seconds, with the Garbage Collector accounting for less than 3% of the total execution time.
-
 
 ---
 
