@@ -21,7 +21,7 @@ To install `Containers-PriorityQueue`, open the Playground (`Ctrl + O + W`) in y
 ```smalltalk
 Metacello new
   baseline: 'ContainersPriorityQueue'
-  repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.0/';
+  repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.1/';
   load.
 ```
 
@@ -32,7 +32,7 @@ Add the following snippet to your own Metacello baseline or configuration:
 ```smalltalk
 spec
   baseline: 'ContainersPriorityQueue'
-  with: [ spec repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.0/' ].
+  with: [ spec repository: 'github://pharo-containers/Containers-PriorityQueue:v1.0.1/' ].
 ```
 
 ---
