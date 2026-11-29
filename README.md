@@ -107,6 +107,8 @@ To guarantee strictly bounded execution times, `CTPriorityQueue` avoids dynamic 
 ### 1. The Dijkstra Refactor (Heap vs. Priority Queue)
 We benchmarked `CTPriorityQueue` against the custom-built internal heap currently used in the `graph-ai` Dijkstra implementation. 
 
+> These measurements were made with Dijkstra benchmarks that need the AI-Algorithms project. To keep Containers-PriorityQueue free of dependencies, they are not part of this repository.
+
 | Implementation | Execution Time | GC Penalty | Status |
 | :--- | :--- | :--- | :--- |
 | **`Custom Heap`** | 133.337 ms | 0.0 ms | Baseline |
